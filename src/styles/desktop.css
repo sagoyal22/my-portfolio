@@ -1,7 +1,7 @@
 .desktop {
   position: relative;
   width: 100%;
-  min-height: 100dvh;
+  height: 100dvh;
   overflow: hidden;
 
   background-color: #f7f7f5;

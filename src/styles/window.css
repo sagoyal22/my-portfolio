@@ -1,0 +1,118 @@
+.app-window {
+  position: absolute;
+
+  display: flex;
+  flex-direction: column;
+
+  max-width: 100%;
+
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+
+  overflow: hidden;
+}
+
+.window-titlebar {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  height: 44px;
+
+  background: #ededed;
+  border-bottom: 1px solid #d5d5d5;
+
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.window-titlebar:active {
+  cursor: grabbing;
+}
+
+.window-controls {
+  position: absolute;
+  left: 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.window-control {
+  width: 13px;
+  height: 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+
+  color: transparent;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.window-control.close {
+  background: #ff5f57;
+}
+
+.window-control.minimize {
+  background: #febc2e;
+}
+
+.window-control.maximize {
+  background: #28c840;
+}
+
+.window-controls:hover .window-control {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.window-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.window-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+
+  background: #ffffff;
+  color: #171717;
+}
+
+.window-placeholder {
+  padding: 28px;
+}
+
+.window-placeholder h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.window-placeholder p {
+  color: #555555;
+  font-size: 14px;
+}
+
+.app-window.maximized {
+  border-radius: 0;
+}

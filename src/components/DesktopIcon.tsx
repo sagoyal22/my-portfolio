@@ -15,12 +15,19 @@ function DesktopIcon({
 }: DesktopIconProps) {
   return (
     <button
+      type="button"
       className="desktop-icon"
       style={{
         left: `${x}%`,
         top: `${y}%`,
       }}
       onDoubleClick={onOpen}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          onOpen?.()
+        }
+      }}
     >
       <div className="folder-icon">
         <div className="folder-back" />
