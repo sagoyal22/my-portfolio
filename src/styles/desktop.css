@@ -15,6 +15,22 @@
   justify-content: center;
 }
 
+.desktop-items {
+  position: absolute;
+  inset: 36px 0 calc(max(40px, clamp(16px, 3.8vw, 58px)) + 42px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.desktop-items > * {
+  pointer-events: auto;
+}
+
+.desktop-items > [data-dragging='true'] {
+  z-index: 2;
+  cursor: grabbing;
+}
+
 .desktop-welcome {
   text-align: center;
   color: #171717;

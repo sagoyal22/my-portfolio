@@ -1,29 +1,12 @@
-import '../styles/dock.css'
 import { useState } from 'react'
+import { appRegistry, appIconUrl, type AppId } from '../data/apps'
+import '../styles/dock.css'
 
-const apps = [
-  { name: 'Finder', icon: 'finder.png' },
-  { name: 'Launchpad', icon: 'launchpad.png' },
-  { name: 'Safari', icon: 'safari.png' },
-  { name: 'Messages', icon: 'messages.png' },
-  { name: 'Mail', icon: 'mail.png' },
-  { name: 'Maps', icon: 'maps.png' },
-  { name: 'Photos', icon: 'photos.png' },
-  { name: 'FaceTime', icon: 'facetime.png' },
-  { name: 'Calendar', icon: 'calendar.png' },
-  { name: 'Contacts', icon: 'contacts.png' },
-  { name: 'Reminders', icon: 'reminders.png' },
-  { name: 'Notes', icon: 'notes.png' },
-  { name: 'Apple TV', icon: 'tv.png' },
-  { name: 'Music', icon: 'music.png' },
-  { name: 'Podcasts', icon: 'podcasts.png' },
-  { name: 'App Store', icon: 'appstore.png' },
-  { name: 'Settings', icon: 'settings.png' },
-  { name: 'Spotify', icon: 'spotify.png', separator: true },
-  { name: 'Trash', icon: 'trash.png', separator: true },
-]
+const dockApps = appRegistry.flatMap((app) =>
+  app.dock && app.iconPath ? [{ ...app, src: appIconUrl(app.iconPath) }] : [],
+)
 
-function Dock({ onOpenFinder }: { onOpenFinder: () => void }) {
+function Dock({ onOpenApp }: { onOpenApp: (id: AppId) => void }) {
   const [hoveredIndex, setHoveredIndex] = useState(-1)
 
   function getScale(index: number) {
@@ -44,35 +27,33 @@ function Dock({ onOpenFinder }: { onOpenFinder: () => void }) {
       aria-label="Application dock"
       onMouseLeave={() => setHoveredIndex(-1)}
     >
-      {apps.map((app, index) => (
-        <div className="dock-entry" key={app.name}>
-          {app.separator && (
-            <div className="dock-separator" />
-          )}
+      {dockApps.map((app, index) => {
+        const available = app.availability === 'available'
 
-          <button
-            className="dock-item"
-            aria-label={app.name}
-            type="button"
-            onClick={app.name === 'Finder' ? onOpenFinder : undefined}
-            onMouseEnter={() => setHoveredIndex(index)}
-            style={{
-              transform: `scale(${getScale(index)})`,
-              zIndex: hoveredIndex === index ? 10 : 1,
-            }}
-          >
-            <span className="dock-tooltip">
-              {app.name}
-            </span>
+        return (
+          <div className="dock-entry" key={app.id}>
+            {app.dock === 'separator' && <div className="dock-separator" />}
 
-            <img
-              src={`/icons/${app.icon}`}
-              alt={app.name}
-              draggable={false}
-            />
-          </button>
-        </div>
-      ))}
+            <button
+              className="dock-item"
+              aria-label={available ? app.name : `${app.name}, coming soon`}
+              aria-disabled={!available || undefined}
+              aria-haspopup={app.id === 'launchpad' ? 'dialog' : undefined}
+              tabIndex={available ? undefined : -1}
+              type="button"
+              onClick={available ? () => onOpenApp(app.id) : undefined}
+              onMouseEnter={() => setHoveredIndex(index)}
+              style={{
+                transform: `scale(${getScale(index)})`,
+                zIndex: hoveredIndex === index ? 10 : 1,
+              }}
+            >
+              <span className="dock-tooltip">{app.name}</span>
+              <img src={app.src} alt="" draggable={false} />
+            </button>
+          </div>
+        )
+      })}
     </nav>
   )
 }

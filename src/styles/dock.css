@@ -85,3 +85,21 @@
 .dock-item:hover .dock-tooltip {
   opacity: 1;
 }
+
+@media (max-width: 420px) {
+  .dock {
+    padding-inline: 8px;
+  }
+
+  .dock-entry {
+    gap: 3px;
+  }
+
+  .dock-separator {
+    margin-inline: 1px;
+  }
+
+  .dock-item {
+    width: min(16px, calc((100vw - 68px) / 19));
+  }
+}

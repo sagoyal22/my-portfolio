@@ -1,0 +1,45 @@
+.sticky-note {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  width: min(215px, 49%);
+  max-height: calc(100% - 16px);
+  overflow: auto;
+  padding: 11px 13px 13px;
+  border: 1px solid #e2d48d;
+  border-radius: 5px;
+  background: #fff2ae;
+  box-shadow: 0 3px 8px #33270020;
+  color: #272414;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.sticky-note h2 {
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.sticky-note ul {
+  display: grid;
+  gap: 3px;
+  padding-left: 14px;
+}
+
+.sticky-note s {
+  color: #625a36;
+}
+
+@media (max-width: 600px) {
+  .sticky-note {
+    left: 4px;
+    width: min(162px, 48%);
+    padding: 7px 8px;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+}
+

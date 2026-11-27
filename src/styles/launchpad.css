@@ -1,0 +1,196 @@
+.launchpad {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: rgb(237 241 247 / 70%);
+  color: #202731;
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 180ms ease, transform 180ms ease, display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+
+.launchpad[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: none;
+}
+
+.launchpad:not([open]) {
+  pointer-events: none;
+}
+
+.launchpad::backdrop {
+  background: rgb(83 95 113 / 15%);
+  backdrop-filter: blur(24px);
+  opacity: 1;
+  transition: opacity 180ms ease, display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+
+.launchpad:not([open])::backdrop {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@starting-style {
+  .launchpad[open] {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  .launchpad[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.launchpad-toolbar {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 24px 54px 10px;
+}
+
+.launchpad-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 290px);
+  padding: 7px 10px;
+  border: 1px solid #abb5c3;
+  border-radius: 8px;
+  background: #ffffffb8;
+  color: #4e5c6e;
+}
+
+.launchpad-search:focus-within {
+  outline: 2px solid #346cba;
+  outline-offset: 2px;
+}
+
+.launchpad-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #202731;
+  font: inherit;
+  font-size: 15px;
+}
+
+.launchpad-close {
+  position: absolute;
+  top: 24px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #adb7c4;
+  border-radius: 50%;
+  background: #ffffffb8;
+  color: inherit;
+  cursor: pointer;
+}
+
+.launchpad-close:hover,
+button.launchpad-app:hover {
+  background: #fff;
+}
+
+.launchpad-content {
+  flex: 1;
+  width: min(100%, 860px);
+  min-height: 0;
+  margin-inline: auto;
+  padding: 12px clamp(12px, 4vw, 38px) 24px;
+  overflow-y: auto;
+}
+
+.launchpad-content section + section {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid #bfc8d4;
+}
+
+.launchpad-content h2 {
+  margin: 0 0 8px 4px;
+  color: #455468;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.launchpad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 6px;
+  list-style: none;
+}
+
+.launchpad-app {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 7px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+button.launchpad-app {
+  cursor: pointer;
+}
+
+.launchpad-app img,
+.launchpad-app .app-icon-fallback {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.app-icon-fallback {
+  display: grid;
+  place-items: center;
+  border: 1px solid #bfccdd;
+  border-radius: 25%;
+  background: #f6f8fc;
+  color: #335d8a;
+}
+
+.app-icon-fallback svg {
+  width: 58%;
+  height: 58%;
+}
+
+.launchpad-unavailable {
+  color: #4b5869;
+}
+
+.launchpad-unavailable img {
+  opacity: 0.55;
+}
+
+.launchpad-empty {
+  padding-top: 22px;
+  text-align: center;
+  color: #455468;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launchpad,
+  .launchpad::backdrop {
+    transition: none;
+  }
+}

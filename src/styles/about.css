@@ -1,0 +1,76 @@
+.about-app {
+  min-height: 100%;
+  padding: 24px clamp(16px, 5vw, 36px);
+  background: linear-gradient(#f4f5f7, #fff 55%);
+  color: #23262c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.about-intro {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 5px;
+  margin-bottom: 22px;
+}
+
+.about-avatar {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 5px;
+  border: 1px solid #d6dbe3;
+  border-radius: 22px;
+  background: linear-gradient(#fdfdfe, #e7ebf2);
+  color: #657b97;
+  object-fit: cover;
+  box-shadow: 0 4px 10px #26334a15;
+}
+
+.about-intro h1 {
+  font-size: clamp(23px, 4vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.about-intro p,
+.about-sections p {
+  color: #515864;
+}
+
+.about-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 0 18px;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.about-sections section {
+  padding: 12px 0;
+  border-top: 1px solid #dce0e6;
+}
+
+.about-sections h2 {
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.about-tags,
+.about-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.about-tags li {
+  padding: 2px 7px;
+  border: 1px solid #dce5ef;
+  border-radius: 5px;
+  background: #f1f5fa;
+  color: #364c68;
+  font-size: 12px;
+}

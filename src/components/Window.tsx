@@ -100,6 +100,8 @@ function Window({ id, children }: WindowProps) {
 
   return (
     <section
+      id={`window-${id}`}
+      tabIndex={-1}
       className={`app-window ${windowState.isMaximized ? 'maximized' : ''}`}
       style={{
         display: windowState.isMinimized ? 'none' : undefined,

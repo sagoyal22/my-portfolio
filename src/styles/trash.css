@@ -1,0 +1,66 @@
+.trash-app {
+  color: #25272b;
+  font-size: 13px;
+}
+
+.trash-toolbar {
+  padding: 10px 14px;
+  border-bottom: 1px solid #ddd;
+  background: #f8f8f8;
+  color: #555b65;
+}
+
+.trash-files {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  list-style: none;
+}
+
+.trash-files button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.trash-files svg {
+  flex: none;
+  color: #577da8;
+}
+
+.trash-files button:hover {
+  background: #f3f5f8;
+}
+
+.trash-files button[aria-pressed='true'] {
+  border-color: #b5d1fa;
+  background: #e5efff;
+}
+
+.trash-preview {
+  min-height: 68px;
+  padding: 12px 14px;
+  border-top: 1px solid #ddd;
+  background: #f8f8f8;
+  overflow-wrap: anywhere;
+}
+
+.trash-preview h2 {
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.trash-preview p {
+  color: #555b65;
+}
+

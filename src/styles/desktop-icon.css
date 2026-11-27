@@ -1,8 +1,12 @@
 .desktop-icon {
   position: absolute;
+  --icon-width: 130px;
+  --icon-max-height: 106px;
+  left: clamp(var(--icon-width) / 2, var(--icon-x, var(--default-x)), 100% - var(--icon-width) / 2);
+  top: clamp(0px, var(--icon-y, var(--default-y)) - 36px, 100% - var(--icon-max-height));
   transform: translateX(-50%);
 
-  width: 130px;
+  width: var(--icon-width);
   padding: 8px;
 
   display: flex;
@@ -16,6 +20,8 @@
 
   cursor: pointer;
   user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .folder-icon {
@@ -89,6 +95,75 @@
 }
 
 .desktop-icon:focus {
+  z-index: 1;
   background: rgba(0, 100, 255, 0.10);
   outline: 1px solid rgba(0, 100, 255, 0.25);
+}
+
+.desktop-icon:has(.desktop-pdf-icon) {
+  --icon-x: max(var(--default-x), 300px);
+}
+
+.desktop-pdf-icon {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 40px;
+  height: 52px;
+  padding-bottom: 7px;
+  background: #fff;
+  border: 1px solid #c9cdd2;
+  border-radius: 4px 11px 4px 4px;
+  box-shadow: 0 2px 4px #0002;
+}
+
+.desktop-pdf-icon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 0 11px 0 3px;
+  background: #e2e5e9;
+}
+
+.desktop-pdf-icon span {
+  padding: 2px 4px;
+  border-radius: 2px;
+  background: #b8403f;
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.desktop-trash-icon {
+  display: block;
+  width: 56px;
+  height: 52px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .desktop-icon {
+    --icon-width: 84px;
+    --icon-max-height: 80px;
+    gap: 6px;
+    padding: 5px;
+  }
+
+  .desktop-icon-label {
+    font-size: 11px;
+  }
+
+  .desktop-icon > .folder-icon {
+    width: 48px;
+    height: 38px;
+  }
+
+  .desktop-icon:has(.desktop-pdf-icon) {
+    --icon-x: calc(50% + 44px);
+    --icon-y: 8dvh;
+  }
 }
