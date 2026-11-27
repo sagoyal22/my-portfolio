@@ -1,0 +1,247 @@
+﻿.finder {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 180px;
+  container-type: inline-size;
+  font-size: 13px;
+  color: #25272b;
+}
+
+.finder-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f8f8f8;
+  border-bottom: 1px solid #ddd;
+}
+
+.finder-toolbar h2 {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.finder button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.finder :focus-visible {
+  outline: 2px solid #2169ca;
+  outline-offset: -2px;
+}
+
+.finder-controls {
+  display: flex;
+  flex: 0 0 auto;
+  border: 1px solid #dcdde0;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.finder-controls button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+}
+
+.finder-controls button + button {
+  border-left: 1px solid #dcdde0;
+}
+
+.finder-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.finder-controls button:enabled:hover {
+  background: #edf0f4;
+}
+
+.finder-controls button[aria-pressed='true'] {
+  background: #e2e6ec;
+}
+
+.finder-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 7px;
+  width: min(30%, 180px);
+  min-width: 90px;
+  border: 1px solid #dcdde0;
+  border-radius: 6px;
+  color: #5b6068;
+  background: #fff;
+}
+
+.finder-search svg {
+  flex: none;
+}
+
+.finder-search:focus-within {
+  outline: 2px solid #2169ca;
+}
+
+.finder-search input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #25272b;
+  font: inherit;
+}
+
+.finder-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.finder-sidebar {
+  display: flex;
+  flex: 0 0 155px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 8px;
+  border-right: 1px solid #ddd;
+  background: #f1f1f3;
+}
+
+.finder-sidebar button {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.finder-sidebar button:hover {
+  background: #e6e7ea;
+}
+
+.finder-sidebar button[aria-current='true'] {
+  background: #dce3ee;
+  color: #173c69;
+  font-weight: 600;
+}
+
+.finder-main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  background: #fff;
+}
+
+.finder-projects {
+  list-style: none;
+  padding: 10px;
+}
+
+.finder-projects--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 110px), 1fr));
+  gap: 4px;
+}
+
+.finder-project {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+
+.finder-project:hover {
+  background: #f3f5f8;
+}
+
+.finder-project[aria-pressed='true'] {
+  border-color: #b5d1fa;
+  background: #e5efff;
+}
+
+.finder-project .folder-icon {
+  flex: none;
+}
+
+.finder-projects--grid .finder-project {
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+  padding-top: 14px;
+}
+
+.finder-projects--list .finder-project {
+  text-align: left;
+}
+
+.finder-projects--list .folder-icon {
+  width: 22px;
+  height: 16px;
+}
+
+.finder-projects--list .folder-back::before {
+  top: -2px;
+  width: 10px;
+  height: 5px;
+}
+
+.finder-projects--list .folder-back,
+.finder-projects--list .folder-front {
+  border-radius: 3px;
+}
+
+.finder-empty {
+  padding: 24px 12px;
+  text-align: center;
+  color: #555b65;
+}
+
+.finder-empty p {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #25272b;
+}
+
+.finder-footer {
+  padding: 5px 10px;
+  border-top: 1px solid #ddd;
+  background: #f8f8f8;
+  color: #555b65;
+  font-size: 12px;
+  text-align: center;
+}
+
+@container (max-width: 480px) {
+  .finder-body {
+    flex-direction: column;
+  }
+
+  .finder-sidebar {
+    flex: 0 0 auto;
+    flex-direction: row;
+    border-right: 0;
+    border-bottom: 1px solid #ddd;
+    padding: 4px;
+  }
+
+  .finder-search {
+    flex: 1 0 100%;
+  }
+}

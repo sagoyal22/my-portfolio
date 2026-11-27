@@ -19,6 +19,7 @@
 }
 
 .folder-icon {
+  display: block;
   position: relative;
   width: 65px;
   height: 52px;

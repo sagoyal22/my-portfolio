@@ -23,23 +23,22 @@ function Window({ id, children }: WindowProps) {
     windowY: number
   } | null>(null)
 
-  if (!currentWindow || !currentWindow.isOpen || currentWindow.isMinimized) {
+  if (!currentWindow || !currentWindow.isOpen) {
     return null
   }
 
   const windowState = currentWindow
-  const width = Math.min(windowState.width, Math.max(1, globalThis.innerWidth - 16))
+  const width = `min(${windowState.width}px, max(1px, calc(100dvw - 16px)))`
+  const availableHeight = 'max(1px, calc(100dvh - 120px))'
   const height = windowState.isMaximized
-    ? Math.max(1, globalThis.innerHeight - 120)
-    : Math.min(windowState.height, Math.max(1, globalThis.innerHeight - 120))
-  const maxX = Math.max(8, globalThis.innerWidth - width - 8)
-  const maxY = Math.max(32, globalThis.innerHeight - height - 88)
+    ? availableHeight
+    : `min(${windowState.height}px, ${availableHeight})`
   const left = windowState.isMaximized
     ? 0
-    : Math.min(Math.max(8, windowState.x), maxX)
+    : `clamp(8px, ${windowState.x}px, calc(100dvw - ${width} - 8px))`
   const top = windowState.isMaximized
     ? 32
-    : Math.min(Math.max(32, windowState.y), maxY)
+    : `clamp(32px, ${windowState.y}px, calc(100dvh - ${height} - 88px))`
 
   function handlePointerDown(event: PointerEvent<HTMLElement>) {
     if (
@@ -49,14 +48,17 @@ function Window({ id, children }: WindowProps) {
       return
     }
 
+    const windowElement = event.currentTarget.parentElement
+    if (!windowElement) return
+
     event.preventDefault()
     event.currentTarget.setPointerCapture(event.pointerId)
     dragStart.current = {
       pointerId: event.pointerId,
       pointerX: event.clientX,
       pointerY: event.clientY,
-      windowX: left,
-      windowY: top,
+      windowX: windowElement.offsetLeft,
+      windowY: windowElement.offsetTop,
     }
   }
 
@@ -100,6 +102,7 @@ function Window({ id, children }: WindowProps) {
     <section
       className={`app-window ${windowState.isMaximized ? 'maximized' : ''}`}
       style={{
+        display: windowState.isMinimized ? 'none' : undefined,
         left,
         top,
         width: windowState.isMaximized ? '100%' : width,

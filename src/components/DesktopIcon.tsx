@@ -1,4 +1,4 @@
-import '../styles/desktop-icon.css'
+import FolderIcon from './FolderIcon'
 
 interface DesktopIconProps {
   label: string
@@ -29,10 +29,7 @@ function DesktopIcon({
         }
       }}
     >
-      <div className="folder-icon">
-        <div className="folder-back" />
-        <div className="folder-front" />
-      </div>
+      <FolderIcon />
 
       <span className="desktop-icon-label">
         {label}

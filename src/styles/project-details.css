@@ -1,0 +1,39 @@
+.project-details {
+  max-width: 720px;
+  padding: clamp(16px, 4vw, 32px);
+  font-size: 14px;
+  line-height: 1.55;
+  color: #42454c;
+}
+
+.project-details h1,
+.project-details h2 {
+  color: #1e2025;
+}
+
+.project-details h1 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.project-details h2 {
+  font-size: 15px;
+  margin-top: 18px;
+  margin-bottom: 4px;
+}
+
+.project-details .project-status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #f1f3f5;
+  font-size: 12px;
+}
+
+.project-links {
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+}

@@ -23,7 +23,7 @@ const apps = [
   { name: 'Trash', icon: 'trash.png', separator: true },
 ]
 
-function Dock() {
+function Dock({ onOpenFinder }: { onOpenFinder: () => void }) {
   const [hoveredIndex, setHoveredIndex] = useState(-1)
 
   function getScale(index: number) {
@@ -54,6 +54,7 @@ function Dock() {
             className="dock-item"
             aria-label={app.name}
             type="button"
+            onClick={app.name === 'Finder' ? onOpenFinder : undefined}
             onMouseEnter={() => setHoveredIndex(index)}
             style={{
               transform: `scale(${getScale(index)})`,
