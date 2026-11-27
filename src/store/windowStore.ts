@@ -17,7 +17,7 @@ interface WindowStore {
   windows: Partial<Record<string, WindowState>>
   highestZIndex: number
 
-  openWindow: (id: string, title: string) => void
+  openWindow: (id: string, title: string, defaultSize?: Pick<WindowState, 'width' | 'height'>) => void
   closeWindow: (id: string) => void
   minimizeWindow: (id: string) => void
   maximizeWindow: (id: string) => void
@@ -29,7 +29,7 @@ export const useWindowStore = create<WindowStore>((set) => ({
   windows: {},
   highestZIndex: 10,
 
-  openWindow: (id, title) =>
+  openWindow: (id, title, defaultSize) =>
     set((state) => {
       const existing = state.windows[id]
       const visibleWindows = Object.values(state.windows)
@@ -55,8 +55,8 @@ export const useWindowStore = create<WindowStore>((set) => ({
             title,
             x: 150 + stagger,
             y: 100 + stagger,
-            width: 700,
-            height: 450,
+            width: defaultSize?.width ?? 700,
+            height: defaultSize?.height ?? 450,
             isMaximized: false,
             ...existing,
             isOpen: true,

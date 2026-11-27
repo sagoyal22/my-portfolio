@@ -4,6 +4,8 @@ import { Search } from 'lucide-react'
 import { appRegistry, type Application, type AppId } from '../data/apps'
 import { projects, type Project } from '../data/projects'
 import { searchable } from '../data/search'
+import { repositoryWindowId } from '../data/githubRepositories'
+import type { GitHubRepository } from '../services/github'
 import AppIcon from './AppIcon'
 import FolderIcon from './FolderIcon'
 import '../styles/spotlight.css'
@@ -12,11 +14,14 @@ interface SpotlightProps {
   dialogRef: RefObject<HTMLDialogElement | null>
   onOpenApp: (id: AppId) => void
   onOpenProject: (project: Project) => void
+  repositories: readonly GitHubRepository[]
+  onOpenRepository: (repository: GitHubRepository) => void
 }
 
 type Result =
   | { id: string; title: string; description: string; aliases: readonly string[]; app: Application }
   | { id: string; title: string; description: string; aliases: readonly string[]; project: Project }
+  | { id: string; title: string; description: string; aliases: readonly string[]; repository: GitHubRepository }
 
 const groups: readonly { label: string; items: readonly Result[] }[] = [
   {
@@ -30,7 +35,7 @@ const groups: readonly { label: string; items: readonly Result[] }[] = [
     label: 'Projects',
     items: projects.map((project) => ({
       id: `project-${project.id}`, title: project.name, description: project.description,
-      aliases: [...project.categories, ...project.technologies], project,
+      aliases: [...project.categories, ...(project.technologies ?? []), ...(project.caseStudy?.subtitle ? [project.caseStudy.subtitle] : [])], project,
     })),
   },
 ]
@@ -45,18 +50,24 @@ function matchingText(text: string, term: string) {
   return <>{text.slice(0, start)}<mark>{text.slice(start, end)}</mark>{text.slice(end)}</>
 }
 
-export default function Spotlight({ dialogRef, onOpenApp, onOpenProject }: SpotlightProps) {
+export default function Spotlight({ dialogRef, onOpenApp, onOpenProject, repositories, onOpenRepository }: SpotlightProps) {
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
   const term = searchable(query.trim())
-  const matches = groups.map(({ label, items }) => ({
+  const repositoryResults = repositories.map((repository) => ({
+    id: `spotlight-${repositoryWindowId(repository.id)}`, title: repository.name,
+    description: repository.description ?? '',
+    aliases: [repository.fullName, ...(repository.language ? [repository.language] : []), ...repository.topics],
+    repository,
+  }))
+  const matches = [...groups, { label: 'GitHub Repositories', items: repositoryResults }].map(({ label, items }) => ({
     label,
     items: items.filter(({ title, description, aliases }) =>
       [title, description, ...aliases].some((text) => searchable(text).includes(term)),
     ),
   }))
   const results = matches.flatMap(({ items }) => items)
-  const active = results[activeIndex]
+  const active = results[activeIndex % results.length]
 
   useEffect(() => {
     if (!dialogRef.current?.open || !active) return
@@ -66,7 +77,8 @@ export default function Spotlight({ dialogRef, onOpenApp, onOpenProject }: Spotl
   function openResult(result: Result) {
     dialogRef.current?.close()
     if ('app' in result) onOpenApp(result.app.id)
-    else onOpenProject(result.project)
+    else if ('project' in result) onOpenProject(result.project)
+    else onOpenRepository(result.repository)
   }
 
   function onSearchKey(event: KeyboardEvent<HTMLInputElement>) {
@@ -115,7 +127,7 @@ export default function Spotlight({ dialogRef, onOpenApp, onOpenProject }: Spotl
             onKeyDown={onSearchKey}
           />
         </label>
-        {results.length === 0 ? <p className="spotlight-empty" role="status">No matching applications or projects.</p> : (
+        {results.length === 0 ? <p className="spotlight-empty" role="status">No matching applications, projects or repositories.</p> : (
           <div id="spotlight-results" className="spotlight-results" role="listbox" aria-label="Search results">
             {matches.map(({ label, items }) => items.length > 0 && (
               <div key={label} role="group" aria-label={label}>

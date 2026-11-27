@@ -109,7 +109,7 @@
 
 .finder-sidebar {
   display: flex;
-  flex: 0 0 155px;
+  flex: 0 0 170px;
   flex-direction: column;
   gap: 2px;
   overflow: auto;
@@ -226,6 +226,35 @@
   color: #555b65;
   font-size: 12px;
   text-align: center;
+}
+
+.finder-select {
+  min-height: 28px;
+  max-width: 100%;
+  padding: 3px 5px;
+  border: 1px solid #dcdde0;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.finder-repo-label {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.finder-repo-label small {
+  color: #525e70;
+  font-size: 11px;
+}
+
+.finder-error {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e4d1ad;
+  background: #fff7e8;
+  color: #614314;
 }
 
 @container (max-width: 480px) {

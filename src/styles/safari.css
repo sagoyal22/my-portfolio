@@ -1,0 +1,161 @@
+.safari-app {
+  min-height: 100%;
+  background: #f7f8fb;
+  color: #242a35;
+}
+
+.safari-toolbar, .safari-navigation, .safari-address {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.safari-toolbar {
+  padding: 8px 10px;
+  border-bottom: 1px solid #d6dae0;
+  background: #eff0f3;
+}
+
+.safari-toolbar button, .safari-categories button {
+  display: grid;
+  place-items: center;
+  min-height: 29px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.safari-toolbar button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.safari-toolbar button:enabled:hover, .safari-categories button:hover {
+  background: #e3e8ef;
+}
+
+.safari-address {
+  flex: 1;
+  min-width: 0;
+  max-width: 530px;
+  margin-inline: auto;
+  padding: 5px 8px;
+  border: 1px solid #cbd2dd;
+  border-radius: 7px;
+  background: white;
+  color: #55647a;
+}
+
+.safari-address:focus-within {
+  outline: 2px solid #3878c5;
+  outline-offset: 1px;
+}
+
+.safari-address svg {
+  flex: none;
+}
+
+.safari-address input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #242a35;
+  font: inherit;
+  font-size: 13px;
+}
+
+.safari-page {
+  max-width: 900px;
+  margin-inline: auto;
+  padding: 16px clamp(12px, 4vw, 32px) 24px;
+}
+
+.safari-page section {
+  margin-top: 20px;
+}
+
+.safari-page h2 {
+  margin-bottom: 9px;
+  font-size: 18px;
+}
+
+.safari-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.safari-categories button {
+  border-color: #d6dce6;
+  background: #fff;
+  padding-inline: 8px;
+}
+
+.safari-categories [aria-current] {
+  background: #ddeafd;
+  border-color: #aebfe0;
+}
+
+.safari-bookmarks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 172px), 1fr));
+  gap: 8px;
+  list-style: none;
+}
+
+.safari-bookmarks a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  border: 1px solid #dce0e7;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.safari-bookmarks a:hover {
+  border-color: #91b2dc;
+  background: #f3f7fe;
+}
+
+.safari-site-icon {
+  display: grid;
+  flex: 0 0 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9px;
+  background: #e6effc;
+  color: #315d90;
+}
+
+.safari-external {
+  flex: none;
+  margin-left: auto;
+  color: #526780;
+}
+
+.safari-bookmarks small {
+  display: block;
+  margin-top: 3px;
+  color: #505b6d;
+}
+
+.safari-feedback, .safari-empty {
+  color: #48576b;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.safari-feedback {
+  margin-bottom: 10px;
+}

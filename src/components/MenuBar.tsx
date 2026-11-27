@@ -5,12 +5,13 @@ import '../styles/menubar.css'
 
 interface MenuBarProps {
   onOpenAbout: () => void
+  onOpenContact: () => void
   onOpenResume: () => void
   onOpenSpotlight: () => void
   onResetLayout: () => void
 }
 
-function MenuBar({ onOpenAbout, onOpenResume, onOpenSpotlight, onResetLayout }: MenuBarProps) {
+function MenuBar({ onOpenAbout, onOpenContact, onOpenResume, onOpenSpotlight, onResetLayout }: MenuBarProps) {
   const [time, setTime] = useState(new Date())
   const layoutMenu = useRef<HTMLDetailsElement>(null)
   const layoutTrigger = useRef<HTMLElement>(null)
@@ -46,7 +47,7 @@ function MenuBar({ onOpenAbout, onOpenResume, onOpenSpotlight, onResetLayout }: 
         <button type="button" className="menu-title" onClick={onOpenAbout}>
           {profile.name.split(' ')[0]}'s Portfolio
         </button>
-        <button>Contact</button>
+        <button type="button" onClick={onOpenContact}>Contact</button>
         <button type="button" onClick={onOpenResume}>Resume</button>
         <details
           className="menu-layout"

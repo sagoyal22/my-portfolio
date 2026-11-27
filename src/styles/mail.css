@@ -1,0 +1,94 @@
+.mail-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: #fff;
+  color: #242931;
+  font-size: 13px;
+}
+
+.mail-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #d8dce2;
+  background: #eff0f3;
+}
+
+.mail-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mail-toolbar button[type='submit'] {
+  color: #165da8;
+  font-weight: 600;
+}
+
+.mail-toolbar button:enabled:hover {
+  border-color: #ccd6e2;
+  background: #fff;
+}
+
+.mail-toolbar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.mail-envelope {
+  padding-inline: 12px;
+}
+
+.mail-envelope label {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  min-height: 33px;
+  border-bottom: 1px solid #e3e5e9;
+}
+
+.mail-envelope span, .mail-note {
+  color: #505b69;
+}
+
+.mail-envelope input, .mail-envelope select, .mail-app textarea {
+  width: 100%;
+  border: 0;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  padding: 5px;
+}
+
+.mail-envelope input:read-only {
+  color: #505b69;
+}
+
+.mail-note {
+  margin: 8px 12px 3px;
+  line-height: 1.4;
+}
+
+.mail-app textarea {
+  flex: 1;
+  min-height: 115px;
+  margin: 4px 12px;
+  width: auto;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.mail-feedback {
+  min-height: 25px;
+  padding: 4px 12px;
+  color: #385679;
+}

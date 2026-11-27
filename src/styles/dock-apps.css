@@ -1,0 +1,289 @@
+.dock-app {
+  --app-surface: #fafafb;
+  --app-pane: #fff;
+  --app-ink: #242833;
+  --app-muted: #515c6d;
+  --app-border: #dce0e7;
+  --app-accent: #205ea5;
+  --app-tint: #eaf2fc;
+  min-height: 100%;
+  background: var(--app-surface);
+  color: var(--app-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.desktop[data-appearance='dark'] .dock-app {
+  --app-surface: #292b33;
+  --app-pane: #343742;
+  --app-ink: #f2f4f8;
+  --app-muted: #c5cad5;
+  --app-border: #545966;
+  --app-accent: #a8d0ff;
+  --app-tint: #353f50;
+  color-scheme: dark;
+}
+
+.dock-app-hero {
+  padding: 14px clamp(12px, 4vw, 24px);
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-tint);
+}
+
+.dock-app-hero h2 {
+  margin-bottom: 4px;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.dock-app-body {
+  padding: 12px clamp(12px, 4vw, 24px) 18px;
+  overflow-wrap: anywhere;
+}
+
+.dock-app p {
+  color: var(--app-muted);
+}
+
+.dock-app a {
+  color: var(--app-accent);
+}
+
+.dock-app-actions,
+.dock-app-actions label,
+.dock-app-action {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dock-app button,
+.dock-app select,
+.dock-app input[type='search'],
+.dock-app-action {
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  background: var(--app-pane);
+  color: var(--app-ink);
+  font: inherit;
+}
+
+.dock-app button,
+.dock-app select,
+.dock-app-action {
+  cursor: pointer;
+}
+
+.dock-app input[type='search'] {
+  min-width: 0;
+}
+
+.dock-app button:hover,
+.dock-app button[aria-pressed='true'] {
+  border-color: var(--app-accent);
+}
+
+.dock-app-action {
+  width: fit-content;
+  text-decoration: none;
+}
+
+.dock-app-empty {
+  padding: 21px 10px;
+  text-align: center;
+}
+
+.profile-portrait {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 66px;
+  height: 66px;
+  border: 1px solid var(--app-border);
+  border-radius: 50%;
+  background: var(--app-pane);
+  color: var(--app-accent);
+  object-fit: cover;
+}
+
+.contact-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-fields section {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.contact-fields section button {
+  display: block;
+  margin-top: 5px;
+}
+
+.contact-fields .dock-app-actions {
+  margin: 9px 0 5px;
+}
+
+.facetime-app .dock-app-hero {
+  text-align: center;
+}
+
+.facetime-app .profile-portrait {
+  margin-bottom: 5px;
+}
+
+.facetime-prompt {
+  margin: 9px 0;
+}
+
+.reminders-progress {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 6px;
+}
+
+.reminders-progress progress {
+  width: 100%;
+}
+
+.reminders-list,
+.media-grid {
+  list-style: none;
+}
+
+.reminders-list li {
+  border-bottom: 1px solid var(--app-border);
+}
+
+.reminders-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 7px 2px;
+}
+
+.reminders-list input {
+  margin-top: 3px;
+}
+
+.reminders-list input:checked + span {
+  color: var(--app-muted);
+}
+
+.reminders-list small {
+  display: block;
+  color: var(--app-muted);
+}
+
+.tv-app .dock-app-hero {
+  --app-tint: #e8ebf3;
+}
+
+.desktop[data-appearance='dark'] .tv-app .dock-app-hero {
+  --app-tint: #303a4b;
+}
+
+.tv-featured {
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-pane);
+}
+
+.tv-featured video {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  margin-block: 5px;
+  border-radius: 6px;
+  background: #171922;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.media-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-pane);
+}
+
+.media-artwork {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 170px;
+  border-radius: 5px;
+  background: var(--app-tint);
+  color: var(--app-accent);
+  object-fit: cover;
+}
+
+.music-app .media-artwork,
+.spotify-app .media-artwork,
+.podcasts-app .media-artwork {
+  width: min(100%, 155px);
+  aspect-ratio: 1;
+}
+
+.music-app .dock-app-hero {
+  --app-tint: #fbe8ed;
+}
+
+.podcasts-app .dock-app-hero {
+  --app-tint: #eee7fa;
+}
+
+.desktop[data-appearance='dark'] .music-app .dock-app-hero {
+  --app-tint: #49303a;
+}
+
+.desktop[data-appearance='dark'] .podcasts-app .dock-app-hero {
+  --app-tint: #413549;
+}
+
+.desktop .spotify-app {
+  --app-surface: #171c19;
+  --app-pane: #242b26;
+  --app-ink: #eff8f1;
+  --app-muted: #b6c9ba;
+  --app-border: #44554a;
+  --app-accent: #9be4ad;
+  --app-tint: #223e2c;
+  color-scheme: dark;
+}
+
+.music-player iframe {
+  display: block;
+  width: 100%;
+  margin: 5px 0 9px;
+  border: 0;
+  border-radius: 8px;
+}
+
+.app-store .media-card[data-featured='true'] {
+  border-color: var(--app-accent);
+  background: var(--app-tint);
+}
+
+.product-featured {
+  font-size: 11px;
+  font-weight: 600;
+}

@@ -1,16 +1,7 @@
 import type { DesktopPosition } from '../store/useDesktopLayout'
+import { goals } from '../data/goals'
 import { useDesktopDrag } from './useDesktopDrag'
 import '../styles/sticky-note.css'
-
-const tasks = [
-  { text: 'Move across the world', done: true },
-  { text: 'Build my first startup', done: true },
-  { text: 'Graduate college' },
-  { text: 'Build something that matters' },
-  { text: 'Stop opening 47 browser tabs' },
-  { text: 'Travel somewhere new every year' },
-  { text: 'World domination' },
-]
 
 interface StickyNoteProps {
   position?: DesktopPosition
@@ -24,8 +15,8 @@ export default function StickyNote({ position, onMove }: StickyNoteProps) {
     <aside className="sticky-note" aria-labelledby="sticky-note-title" style={style} data-dragging={dragging} {...handlers}>
       <h2 id="sticky-note-title">To do:</h2>
       <ul>
-        {tasks.map(({ text, done }) => (
-          <li key={text}>{done ? <s>{text}</s> : text}</li>
+        {goals.map(({ id, text, done }) => (
+          <li key={id}>{done ? <s>{text}</s> : text}</li>
         ))}
       </ul>
     </aside>

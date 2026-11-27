@@ -1,0 +1,144 @@
+.maps-app {
+  display: grid;
+  grid-template-columns: minmax(148px, 24%) minmax(0, 1fr);
+  min-height: 100%;
+  background: #edf4f7;
+  color: #233342;
+  font-size: 13px;
+}
+
+.maps-sidebar {
+  padding: 12px;
+  border-right: 1px solid #cad5dd;
+  background: #f7f8f9;
+}
+
+.maps-sidebar h2 {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.maps-sidebar ul {
+  display: grid;
+  gap: 5px;
+  list-style: none;
+}
+
+.maps-sidebar button,
+.maps-toolbar button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px;
+  border: 1px solid #d1dbe3;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.maps-sidebar button {
+  width: 100%;
+  text-align: left;
+}
+
+.maps-sidebar button[aria-pressed='true'],
+.maps-sidebar button:hover {
+  background: #dcecf9;
+}
+
+.maps-sidebar button svg {
+  flex: none;
+  color: #265d9c;
+}
+
+.maps-sidebar small {
+  display: block;
+  margin-top: 3px;
+  color: #4c5e70;
+}
+
+.maps-detail {
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+.maps-main {
+  min-width: 0;
+  padding: 8px;
+}
+
+.maps-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+
+.maps-toolbar button:disabled {
+  opacity: .42;
+  cursor: default;
+}
+
+.maps-canvas {
+  position: relative;
+  aspect-ratio: 2;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #cfe6f1;
+}
+
+.maps-canvas > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.maps-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 4px 0 0;
+  transform: translate(-12px, -80%);
+  border: 0;
+  border-radius: 6px;
+  background: #f7fbff;
+  color: #1e5288;
+  font: 600 11px Arial, sans-serif;
+  box-shadow: 0 1px 5px #274a6940;
+  cursor: pointer;
+}
+
+.maps-pin[aria-pressed='true'] {
+  background: #214f82;
+  color: #fff;
+  z-index: 1;
+}
+
+.maps-attribution {
+  margin-top: 5px;
+  color: #415367;
+  font-size: 11px;
+  text-align: right;
+}
+
+.maps-attribution a {
+  color: inherit;
+}
+
+@media (max-width: 570px) {
+  .maps-app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .maps-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid #cad5dd;
+  }
+
+  .maps-sidebar ul {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}

@@ -1,0 +1,229 @@
+.calendar-app {
+  min-height: 100%;
+  background: #fff;
+  color: #262a32;
+  font-size: 13px;
+  container-type: inline-size;
+}
+
+.calendar-toolbar, .calendar-toolbar label, .calendar-views {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendar-toolbar {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-bottom: 1px solid #dddfe4;
+  background: #f3f3f5;
+}
+
+.calendar-month-tools {
+  justify-content: flex-start;
+  background: #fafafa;
+}
+
+.calendar-toolbar button, .calendar-toolbar select, .calendar-detail button {
+  min-height: 28px;
+  padding: 4px 7px;
+  border: 1px solid #d6d9df;
+  border-radius: 5px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.calendar-toolbar button {
+  display: inline-grid;
+  place-items: center;
+}
+
+.calendar-toolbar button:hover:enabled, .calendar-detail button:hover {
+  background: #edf2fa;
+}
+
+.calendar-toolbar button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.calendar-views [aria-pressed='true'] {
+  background: #e2ebfa;
+  border-color: #b5c7e1;
+}
+
+.calendar-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(155px, 29%);
+}
+
+.calendar-main, .calendar-detail {
+  min-width: 0;
+  padding: 12px;
+}
+
+.calendar-main h2 {
+  margin-bottom: 8px;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.calendar-main h3 {
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #495669;
+}
+
+.calendar-month {
+  overflow: hidden;
+  border: 1px solid #dfe1e6;
+  border-radius: 7px;
+}
+
+.calendar-month[data-has-milestones='true'] {
+  border-color: #aac2e0;
+}
+
+.calendar-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.calendar-grid th {
+  padding: 5px 0;
+  color: #586174;
+  background: #f6f7f8;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.calendar-grid td {
+  height: 27px;
+  border-top: 1px solid #e4e6ea;
+  border-right: 1px solid #e4e6ea;
+  text-align: center;
+}
+
+.calendar-grid td:last-child {
+  border-right: 0;
+}
+
+.calendar-grid span[aria-current='date'] {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #fff;
+  background: #bb333a;
+}
+
+.calendar-period-items {
+  padding: 7px;
+  border-top: 1px solid #cbd9ec;
+  background: #f5f9ff;
+}
+
+.calendar-season {
+  margin-top: 12px;
+}
+
+.calendar-milestones {
+  display: grid;
+  gap: 5px;
+  list-style: none;
+}
+
+.calendar-milestones button {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #e1e5eb;
+  border-left: 3px solid var(--milestone-color);
+  border-radius: 5px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.calendar-milestones button:hover, .calendar-milestones button[aria-pressed='true'] {
+  background: #eaf2fe;
+}
+
+.calendar-milestones span {
+  color: #4b5769;
+  font-size: 11px;
+}
+
+.calendar-app [data-category='education'] {
+  --milestone-color: #2864aa;
+}
+
+.calendar-app [data-category='experience'] {
+  --milestone-color: #44745b;
+}
+
+.calendar-app [data-category='entrepreneurship'] {
+  --milestone-color: #a85d28;
+}
+
+.calendar-app [data-category='research'] {
+  --milestone-color: #7052a1;
+}
+
+.calendar-app [data-category='projects'] {
+  --milestone-color: #247482;
+}
+
+.calendar-app [data-category='achievements'] {
+  --milestone-color: #a0445e;
+}
+
+.calendar-detail {
+  border-left: 1px solid #e3e5e9;
+  background: #f7f8fa;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.calendar-detail h3 {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.calendar-category {
+  color: var(--milestone-color);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.calendar-status {
+  margin-top: 5px;
+  color: #4b586c;
+}
+
+.calendar-detail button, .calendar-empty {
+  margin-top: 8px;
+}
+
+.calendar-empty {
+  color: #4b586c;
+}
+
+@container (max-width: 480px) {
+  .calendar-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .calendar-detail {
+    border-left: 0;
+    border-top: 1px solid #e3e5e9;
+  }
+}

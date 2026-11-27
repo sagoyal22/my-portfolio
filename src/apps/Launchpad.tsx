@@ -70,7 +70,10 @@ export default function Launchpad({ dialogRef, onOpenApp }: LaunchpadProps) {
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => {
               if (event.nativeEvent.isComposing) return
-              if (event.key === 'Enter' && term && available[0]) openApp(available[0].id)
+              if (event.key === 'Enter' && term && available[0]) {
+                event.preventDefault()
+                openApp(available[0].id)
+              }
               if (event.key === 'ArrowDown' && available.length) {
                 event.preventDefault()
                 dialogRef.current?.querySelector<HTMLButtonElement>('.launchpad-app')?.focus()

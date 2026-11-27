@@ -9,6 +9,8 @@ interface Profile {
   technicalSkills: readonly string[]
   personalInterests: readonly string[]
   links: readonly { label: string; url: string }[]
+  email?: string
+  schedulingUrl?: string
   photo?: { src: string; alt: string }
 }
 
@@ -22,5 +24,5 @@ export const profile: Profile = {
   professionalInterests: ['Software engineering', 'Finance', 'Artificial intelligence', 'Entrepreneurship'],
   technicalSkills: [],
   personalInterests: [],
-  links: [],
+  links: [{ label: 'GitHub', url: 'https://github.com/sagoyal22' }],
 }

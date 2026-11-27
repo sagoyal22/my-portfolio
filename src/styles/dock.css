@@ -30,7 +30,7 @@
 .dock-item {
   position: relative;
 
-  width: clamp(16px, 3.8vw, 58px);
+  width: var(--dock-item-size);
   aspect-ratio: 1;
 
   border: none;
@@ -98,8 +98,11 @@
   .dock-separator {
     margin-inline: 1px;
   }
+}
 
-  .dock-item {
-    width: min(16px, calc((100vw - 68px) / 19));
+@media (prefers-reduced-motion: reduce) {
+  .dock-item,
+  .dock-tooltip {
+    transition: none;
   }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import MenuBar from './MenuBar'
 import DesktopIcon from './DesktopIcon'
 import Dock from './Dock'
@@ -6,14 +6,35 @@ import StickyNote from './StickyNote'
 import Spotlight from './Spotlight'
 import Window from './Window'
 import About from '../apps/About'
+import AppleTV from '../apps/AppleTV'
+import AppStore from '../apps/AppStore'
+import Calendar from '../apps/Calendar'
+import Contacts from '../apps/Contacts'
+import FaceTime from '../apps/FaceTime'
 import Finder from '../apps/Finder'
+import Mail from '../apps/Mail'
+import Maps from '../apps/Maps'
+import Messages from '../apps/Messages'
+import Music from '../apps/Music'
+import Notes from '../apps/Notes'
+import Photos from '../apps/Photos'
+import Podcasts from '../apps/Podcasts'
 import ProjectDetails from '../apps/ProjectDetails'
+import RepositoryDetails from '../apps/RepositoryDetails'
+import Reminders from '../apps/Reminders'
 import Resume from '../apps/Resume'
+import Safari from '../apps/Safari'
+import Settings from '../apps/Settings'
+import Spotify from '../apps/Spotify'
 import Trash from '../apps/Trash'
 import Launchpad from '../apps/Launchpad'
 import { apps, appIconUrl, type AppId } from '../data/apps'
 import { projects, type Project } from '../data/projects'
+import { repositoryWindowId } from '../data/githubRepositories'
+import type { GitHubRepository } from '../services/github'
+import { useGitHubRepositories } from '../services/useGitHubRepositories'
 import { useDesktopLayout, type DesktopPosition } from '../store/useDesktopLayout'
+import { useDesktopPreferences } from '../store/useDesktopPreferences'
 import { useWindowStore } from '../store/windowStore'
 import '../styles/desktop.css'
 
@@ -37,7 +58,11 @@ function focusOpenedWindow(id: string) {
 
 function Desktop() {
   const openWindow = useWindowStore((state) => state.openWindow)
+  const finderOpen = useWindowStore((state) => state.windows[apps.finder.windowId]?.isOpen ?? false)
+  const catalog = useGitHubRepositories(finderOpen)
+  const [openedRepositories, setOpenedRepositories] = useState<ReadonlyMap<number, GitHubRepository>>(() => new Map())
   const { positions, moveItem, resetLayout } = useDesktopLayout()
+  const { preferences, updatePreferences, restoreDefaults } = useDesktopPreferences()
   const launchpad = useRef<HTMLDialogElement>(null)
   const spotlight = useRef<HTMLDialogElement>(null)
 
@@ -59,13 +84,27 @@ function Desktop() {
     if (app.windowId === null) {
       showOverlay(launchpad.current, spotlight.current)
     } else {
-      openWindow(app.windowId, app.windowTitle)
+      openWindow(app.windowId, app.windowTitle, 'defaultSize' in app ? app.defaultSize : undefined)
       focusOpenedWindow(app.windowId)
     }
   }
 
   function openProject(project: Project) {
-    openWindow(project.id, project.name)
+    openWindow(project.id, project.name, { width: 900, height: 620 })
+  }
+
+  function openProjectAndFocus(project: Project) {
+    openProject(project)
+    focusOpenedWindow(project.id)
+  }
+
+  function openRepository(repository: GitHubRepository) {
+    const id = repositoryWindowId(repository.id)
+    setOpenedRepositories((current) => current.get(repository.id) === repository
+      ? current
+      : new Map(current).set(repository.id, repository))
+    openWindow(id, repository.name, { width: 780, height: 550 })
+    focusOpenedWindow(id)
   }
 
   function placement(id: string) {
@@ -76,9 +115,15 @@ function Desktop() {
   }
 
   return (
-    <main className="desktop">
+    <main
+      className="desktop wallpaper-surface"
+      data-wallpaper={preferences.wallpaper}
+      data-appearance={preferences.appearance}
+      data-dock-size={preferences.dockSize}
+    >
       <MenuBar
         onOpenAbout={() => openApp('about')}
+        onOpenContact={() => openApp('mail')}
         onOpenResume={() => openApp('resume')}
         onOpenSpotlight={() => showOverlay(spotlight.current, launchpad.current)}
         onResetLayout={resetLayout}
@@ -127,12 +172,57 @@ function Desktop() {
       </div>
 
       <Window id={apps.finder.windowId}>
-        <Finder onOpenProject={openProject} />
+        <Finder {...catalog} onOpenRepository={openRepository} />
       </Window>
+
+      <Window id={apps.messages.windowId}>
+        <Messages onOpenContact={() => openApp('mail')} />
+      </Window>
+
+      <Window id={apps.safari.windowId}>
+        <Safari />
+      </Window>
+
+      <Window id={apps.mail.windowId}>
+        <Mail />
+      </Window>
+
+      <Window id={apps.calendar.windowId}>
+        <Calendar onOpenProject={openProjectAndFocus} />
+      </Window>
+
+      <Window id={apps.settings.windowId}>
+        <Settings
+          preferences={preferences}
+          onChange={updatePreferences}
+          onResetLayout={resetLayout}
+          onRestoreDefaults={restoreDefaults}
+        />
+      </Window>
+
+      <Window id={apps.maps.windowId}><Maps /></Window>
+      <Window id={apps.photos.windowId}><Photos /></Window>
+      <Window id={apps.notes.windowId}><Notes /></Window>
+      <Window id={apps.contacts.windowId}>
+        <Contacts onOpenMail={() => openApp('mail')} onOpenResume={() => openApp('resume')} />
+      </Window>
+      <Window id={apps.facetime.windowId}><FaceTime onOpenMail={() => openApp('mail')} /></Window>
+      <Window id={apps.reminders.windowId}><Reminders /></Window>
+      <Window id={apps.tv.windowId}><AppleTV /></Window>
+      <Window id={apps.music.windowId}><Music /></Window>
+      <Window id={apps.spotify.windowId}><Spotify /></Window>
+      <Window id={apps.podcasts.windowId}><Podcasts /></Window>
+      <Window id={apps.appstore.windowId}><AppStore onOpenProject={openProjectAndFocus} /></Window>
 
       {projects.map((project) => (
         <Window key={project.id} id={project.id}>
           <ProjectDetails project={project} />
+        </Window>
+      ))}
+
+      {Array.from(openedRepositories.values(), (repository) => (
+        <Window key={repository.id} id={repositoryWindowId(repository.id)}>
+          <RepositoryDetails repository={catalog.repositories.find(({ id }) => id === repository.id) ?? repository} />
         </Window>
       ))}
 
@@ -148,15 +238,14 @@ function Desktop() {
         <Trash />
       </Window>
 
-      <Dock onOpenApp={openApp} />
+      <Dock onOpenApp={openApp} magnification={preferences.magnification} />
       <Launchpad dialogRef={launchpad} onOpenApp={openApp} />
       <Spotlight
         dialogRef={spotlight}
         onOpenApp={openApp}
-        onOpenProject={(project) => {
-          openProject(project)
-          focusOpenedWindow(project.id)
-        }}
+        onOpenProject={openProjectAndFocus}
+        repositories={catalog.repositories}
+        onOpenRepository={openRepository}
       />
     </main>
   )

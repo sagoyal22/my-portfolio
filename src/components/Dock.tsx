@@ -6,11 +6,11 @@ const dockApps = appRegistry.flatMap((app) =>
   app.dock && app.iconPath ? [{ ...app, src: appIconUrl(app.iconPath) }] : [],
 )
 
-function Dock({ onOpenApp }: { onOpenApp: (id: AppId) => void }) {
+function Dock({ onOpenApp, magnification }: { onOpenApp: (id: AppId) => void; magnification: boolean }) {
   const [hoveredIndex, setHoveredIndex] = useState(-1)
 
   function getScale(index: number) {
-    if (hoveredIndex === -1) return 1
+    if (!magnification || hoveredIndex === -1) return 1
 
     const distance = Math.abs(index - hoveredIndex)
 
